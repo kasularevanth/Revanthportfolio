@@ -1,8 +1,10 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { ThinkingOrb, type OrbState } from 'thinking-orbs'
 import { projects } from '@/data/projects'
 import type { Accent, Project } from '@/types'
+import { Button } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SpotlightCard } from '@/components/ui/SpotlightCard'
 import { TiltCard } from '@/components/ui/TiltCard'
@@ -56,6 +58,23 @@ function CardBody({ project, solid }: { project: Project; solid?: boolean }) {
             {project.name}
           </h3>
           <p className="mt-4 max-w-prose text-lg leading-relaxed text-paper/80">{project.summary}</p>
+          {project.links && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.links.map((l) => (
+                <Button
+                  key={l.href}
+                  href={l.href}
+                  variant="glass"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.name}: ${l.label} (opens in a new tab)`}
+                  icon={<ArrowUpRight size={16} />}
+                >
+                  {l.label}
+                </Button>
+              ))}
+            </div>
+          )}
           <ul className="mt-auto flex flex-wrap gap-2 pt-8" aria-label={`${project.name} tech stack`}>
             {project.stack.map((s) => (
               <motion.li
@@ -94,7 +113,8 @@ function StackedCard({ project, index, total, progress }: { project: Project; in
   const filter = useTransform(brightness, (b) => `brightness(${b})`)
 
   return (
-    <div className="sticky top-0 flex h-[100svh] items-center [perspective:1400px]">
+    // the full-height wrapper overlaps the previous card, so only the card itself takes clicks
+    <div className="pointer-events-none sticky top-0 flex h-[100svh] items-center [perspective:1400px]">
       {/* scroll-driven: shrink and dim as later cards land on top */}
       <motion.div style={{ scale, filter, top: `${index * 22}px` }} className="relative w-full origin-top">
         {/* one-off entrance: the card swings up into place */}
@@ -103,6 +123,7 @@ function StackedCard({ project, index, total, progress }: { project: Project; in
           whileInView={{ y: 0, rotateX: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1, ease }}
+          className="pointer-events-auto"
         >
           <TiltCard max={4}>
             <CardBody project={project} solid />

@@ -17,6 +17,7 @@ export const projects: Project[] = [
       'Celery and Redis background jobs; Alembic migrations and backfills with zero downtime',
     ],
     stack: ['React 19', 'Vite 7', 'Redux Toolkit', 'Tailwind', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Alembic', 'Celery', 'Redis', 'WebSockets', 'AWS S3', 'Google APIs', 'OpenAI'],
+    links: [{ label: 'Visit website', href: 'https://vyspar.org/' }],
   },
   {
     id: 'heyclo',
@@ -34,6 +35,10 @@ export const projects: Project[] = [
       'pgvector chat memory, RevenueCat subscriptions, Firebase auth, push reminders and an MCP server',
     ],
     stack: ['FastAPI', 'Python', 'PostgreSQL', 'pgvector', 'WebSockets', 'SSE', 'OpenAI', 'Whisper', 'Cartesia', 'RevenueCat', 'Firebase', 'MCP', 'React 19', 'TypeScript', 'TanStack Query'],
+    links: [
+      { label: 'Visit website', href: 'https://heyclo.com/' },
+      { label: 'Get it on Google Play', href: 'https://play.google.com/store/apps/details?id=com.heyclo.app' },
+    ],
   },
   {
     id: 'chainreach',

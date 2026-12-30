@@ -1,5 +1,10 @@
 export type Accent = 'amber' | 'sky' | 'violet'
 
+export interface ProjectLink {
+  label: string
+  href: string
+}
+
 export interface Project {
   id: string
   name: string
@@ -9,6 +14,8 @@ export interface Project {
   summary: string
   highlights: string[]
   stack: string[]
+  /** Public places to see it: website, app store and so on */
+  links?: ProjectLink[]
 }
 
 export interface Job {
